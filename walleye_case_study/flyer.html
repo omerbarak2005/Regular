@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ABC Capital Partners — Investor Flyer</title>
+<style>
+  /* ============ Print setup: exact US Letter ============ */
+  @page { size: 8.5in 11in; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 8.5in; height: 11in; }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: #2b3a49;
+    background: #ffffff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* ============ Tokens ============ */
+  :root {
+    --navy: #13293f;        /* primary ink / brand */
+    --navy-2: #1d3a57;
+    --ink: #2b3a49;         /* body text */
+    --muted: #5c6b78;       /* secondary text */
+    --gold: #a8802f;        /* single accent, used sparingly */
+    --hairline: #d7dde2;
+    --panel: #f4f6f8;
+  }
+
+  .page {
+    width: 8.5in; height: 11in;
+    padding: 0.55in 0.6in 0.42in;
+    display: flex; flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+  /* Top brand rule */
+  .page::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0;
+    height: 0.14in; background: var(--navy);
+  }
+
+  /* ============ Header ============ */
+  header { padding-top: 0.08in; }
+  .brandline { display: flex; align-items: baseline; justify-content: space-between; }
+  .wordmark {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 27pt; letter-spacing: 0.045em; color: var(--navy);
+    font-weight: 400;
+  }
+  .wordmark .amp { color: var(--gold); }
+  .firmtype { font-size: 8pt; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); text-align: right; line-height: 1.5; }
+  .tagline {
+    margin-top: 0.08in;
+    font-family: Georgia, serif; font-style: italic;
+    font-size: 13.5pt; color: var(--navy-2);
+  }
+  .tagline .tick { color: var(--gold); font-style: normal; }
+  .headrule { margin-top: 0.09in; border: 0; border-top: 1.5px solid var(--navy); }
+
+  /* ============ Lead ============ */
+  .lead {
+    margin-top: 0.10in;
+    font-size: 10pt; line-height: 1.5; color: var(--ink);
+    max-width: 7.3in;
+  }
+  .lead strong { color: var(--navy); }
+
+  /* ============ Stat band ============ */
+  .stats {
+    margin-top: 0.12in;
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline);
+  }
+  .stat { padding: 0.10in 0.1in 0.09in; text-align: center; }
+  .stat + .stat { border-left: 1px solid var(--hairline); }
+  .stat .value {
+    font-size: 19pt; font-weight: 600; color: var(--navy);
+    letter-spacing: -0.01em;
+  }
+  .stat .value sup { font-size: 8.5pt; font-weight: 400; color: var(--muted); }
+  .stat .label {
+    margin-top: 0.045in; font-size: 7.6pt; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--muted); line-height: 1.35;
+  }
+
+  /* ============ Section headings ============ */
+  h2 {
+    font-size: 8.6pt; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--navy); font-weight: 700;
+  }
+  h2::after { content: ""; display: block; width: 0.32in; border-bottom: 2px solid var(--gold); margin-top: 0.04in; }
+
+  /* ============ Verticals ============ */
+  .verticals-wrap { margin-top: 0.12in; }
+  .verticals { margin-top: 0.09in; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.22in; }
+  .vertical h3 {
+    font-family: Georgia, serif; font-size: 11.5pt; font-weight: 400; color: var(--navy);
+    line-height: 1.25; min-height: 0.32in;
+  }
+  .vertical .num {
+    display: block; font-family: Georgia, serif; font-size: 9pt; color: var(--gold);
+    letter-spacing: 0.14em; margin-bottom: 0.04in;
+  }
+  .vertical p { margin-top: 0.06in; font-size: 8.9pt; line-height: 1.45; color: var(--ink); }
+
+  /* ============ Risk band ============ */
+  .risk {
+    margin-top: 0.12in; background: var(--panel);
+    border-left: 3px solid var(--navy);
+    padding: 0.12in 0.2in 0.12in;
+    display: grid; grid-template-columns: 2.05in 1fr; gap: 0.25in; align-items: center;
+  }
+  .risk h2 { font-size: 8.6pt; }
+  .risk .risk-title {
+    font-family: Georgia, serif; font-size: 12.5pt; color: var(--navy); margin-top: 0.05in; line-height: 1.3;
+  }
+  .risk p { font-size: 8.9pt; line-height: 1.5; color: var(--ink); }
+
+  /* ============ Two-column: people / offering ============ */
+  .cols { margin-top: 0.12in; display: grid; grid-template-columns: 1fr 1fr; gap: 0.32in; }
+  .cols p { margin-top: 0.1in; font-size: 8.9pt; line-height: 1.5; color: var(--ink); }
+  .offer-points { margin-top: 0.1in; list-style: none; }
+  .offer-points li {
+    font-size: 8.9pt; line-height: 1.5; color: var(--ink);
+    padding-left: 0.16in; position: relative; margin-bottom: 0.045in;
+  }
+  .offer-points li::before { content: "—"; position: absolute; left: 0; color: var(--gold); }
+
+  /* ============ Contact bar ============ */
+  .contact {
+    margin-top: 0.12in;
+    background: var(--navy); color: #ffffff;
+    padding: 0.13in 0.22in;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .contact .invite { font-family: Georgia, serif; font-size: 10.5pt; }
+  .contact .details { text-align: right; font-size: 8.4pt; line-height: 1.55; color: #dbe3ea; }
+  .contact .details strong { color: #ffffff; font-weight: 600; letter-spacing: 0.02em; }
+
+  /* ============ Disclosures ============ */
+  .disclosures {
+    margin-top: auto; padding-top: 0.09in;
+    font-size: 6.2pt; line-height: 1.4; color: #7b8894;
+  }
+  .disclosures p + p { margin-top: 0.035in; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="brandline">
+      <div class="wordmark">ABC <span class="amp">Capital</span> Partners</div>
+      <div class="firmtype">Multi-Strategy Investment Management<br>New York</div>
+    </div>
+    <div class="tagline">Three engines of return. One discipline of risk.</div>
+    <hr class="headrule">
+  </header>
+
+  <p class="lead">
+    <strong>ABC Capital Partners</strong> is a multi-strategy hedge fund founded in 2014 by partners who built
+    their careers together at one of the industry&rsquo;s larger investment platforms. From our headquarters in
+    New York, we allocate capital across three complementary investment engines &mdash; fundamental equities,
+    volatility, and quantitative strategies &mdash; under a single, independent risk framework designed to
+    preserve capital and compound returns across market cycles.
+  </p>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="value">$2.4B</div>
+      <div class="label">Firm assets under management</div>
+    </div>
+    <div class="stat">
+      <div class="value">2014</div>
+      <div class="label">Founded, New York City</div>
+    </div>
+    <div class="stat">
+      <div class="value">85</div>
+      <div class="label">Investment professionals</div>
+    </div>
+    <div class="stat">
+      <div class="value">11.3%<sup>&nbsp;1</sup></div>
+      <div class="label">Net annualized return since inception</div>
+    </div>
+    <div class="stat">
+      <div class="value">0.82<sup>&nbsp;1</sup></div>
+      <div class="label">Sharpe ratio since inception</div>
+    </div>
+  </div>
+
+  <div class="verticals-wrap">
+    <h2>The Flagship Fund &mdash; Three Investment Engines</h2>
+    <div class="verticals">
+      <div class="vertical">
+        <span class="num">I.</span>
+        <h3>Fundamental Long/Short Equities</h3>
+        <p>Sector-specialist teams pursue deep, bottom-up research to identify mispriced securities &mdash;
+        building variant perception on earnings and valuation, long and short.</p>
+      </div>
+      <div class="vertical">
+        <span class="num">II.</span>
+        <h3>Volatility &amp; Derivatives</h3>
+        <p>Options and derivatives strategies capture implied-versus-realized volatility dynamics around
+        earnings, macro catalysts, and structural dislocations &mdash; in single names and indices.</p>
+      </div>
+      <div class="vertical">
+        <span class="num">III.</span>
+        <h3>Quantitative Strategies</h3>
+        <p>Systematic, model-driven strategies built on proprietary factor models, machine learning, and
+        high-frequency data &mdash; engineered to harvest statistical inefficiencies with low market correlation.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="risk">
+    <div>
+      <h2>Risk Management</h2>
+      <div class="risk-title">Independence at every level</div>
+    </div>
+    <p>Each engine operates with its own portfolio management team and independent risk oversight, while an
+    integrated firm-level risk group monitors gross and net exposure, factor concentrations, and drawdown
+    limits in real time. Across the platform, the priorities are constant: capital preservation,
+    diversification, and active risk management.</p>
+  </div>
+
+  <div class="cols">
+    <div>
+      <h2>The People Behind the Platform</h2>
+      <p>ABC&rsquo;s roughly 200 professionals include 85 investment team members and a ~30-engineer technology
+      group. Senior portfolio managers joined from leading multi-manager platforms, and ideas are debated
+      openly on their merits &mdash; a culture the partners credit for attracting and retaining exceptional
+      talent in a competitive market.</p>
+    </div>
+    <div>
+      <h2>An Invitation to Partner</h2>
+      <ul class="offer-points">
+        <li>The flagship multi-strategy fund is open and accepting capital from qualified institutional investors.</li>
+        <li>We welcome conversations with pension funds, endowments, sovereign wealth funds, insurers, and family offices.</li>
+        <li>Meet the IR team at the conference, or contact us to arrange an introductory discussion.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="contact">
+    <div class="invite">We look forward to the conversation.</div>
+    <div class="details">
+      <strong>Investor Relations</strong> &nbsp;&middot;&nbsp; ir@ABCCapitalPartners.com &nbsp;&middot;&nbsp; (212) 555-0174<br>
+      ABC Capital Partners, LP &nbsp;&middot;&nbsp; 299 Park Avenue, New York, NY
+    </div>
+  </div>
+
+  <div class="disclosures">
+    <p><sup>1</sup>&nbsp;Flagship multi-strategy fund; net of fees and expenses, annualized since inception (2014). Performance figures are unaudited and subject to change. Past performance is not indicative of future results.</p>
+    <p>For discussion purposes only with qualified institutional and eligible investors. This material does not constitute an offer to sell, or a solicitation of an offer to buy, an interest in any fund managed by ABC Capital Partners, LP; any such offer will be made only through the fund&rsquo;s confidential offering documents, which qualify this material in its entirety. An investment involves significant risks, including possible loss of principal. Confidential &mdash; not for distribution or reproduction.</p>
+  </div>
+
+</div>
+</body>
+</html>

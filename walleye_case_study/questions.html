@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ABC Capital Partners — Questions for the Partners</title>
+<style>
+  @page { size: 8.5in 11in; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 8.5in; height: 11in; }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: #2b3a49; background: #ffffff;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  :root {
+    --navy: #13293f; --ink: #2b3a49; --muted: #5c6b78;
+    --gold: #a8802f; --hairline: #d7dde2;
+  }
+  .page {
+    width: 8.5in; height: 11in;
+    padding: 0.55in 0.65in 0.5in;
+    display: flex; flex-direction: column; position: relative; overflow: hidden;
+  }
+  .page::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0;
+    height: 0.14in; background: var(--navy);
+  }
+  header { padding-top: 0.06in; }
+  .kicker { font-size: 8pt; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
+  h1 {
+    margin-top: 0.06in; font-family: Georgia, "Times New Roman", serif;
+    font-size: 19pt; font-weight: 400; color: var(--navy);
+  }
+  .intro { margin-top: 0.08in; font-size: 9.3pt; line-height: 1.5; color: var(--muted); max-width: 6.9in; font-style: italic; font-family: Georgia, serif; }
+  .headrule { margin-top: 0.12in; border: 0; border-top: 1.5px solid var(--navy); }
+
+  ol.questions { margin-top: 0.16in; list-style: none; counter-reset: q; }
+  ol.questions li {
+    counter-increment: q;
+    display: grid; grid-template-columns: 0.42in 1fr; gap: 0.1in;
+    padding: 0.093in 0;
+  }
+  ol.questions li + li { border-top: 1px solid var(--hairline); }
+  ol.questions li::before {
+    content: counter(q, decimal-leading-zero);
+    font-family: Georgia, serif; font-size: 13pt; color: var(--gold);
+  }
+  .q-head { font-size: 9.6pt; font-weight: 700; color: var(--navy); }
+  .q-body { margin-top: 0.03in; font-size: 8.8pt; line-height: 1.42; color: var(--ink); }
+  .q-body em { color: var(--muted); }
+
+  footer {
+    margin-top: auto; padding-top: 0.1in; border-top: 1px solid var(--hairline);
+    font-size: 7pt; color: #7b8894; line-height: 1.5;
+    display: flex; justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="kicker">ABC Capital Partners &mdash; Internal / IR Working Document</div>
+    <h1>Questions for the Partners</h1>
+    <p class="intro">What I would want answered to make the flyer materially better &mdash; roughly in the order
+    an allocator on the conference floor would ask them.</p>
+    <hr class="headrule">
+  </header>
+
+  <ol class="questions">
+    <li><div>
+      <div class="q-head">What is the as-of date for the 11.3% net return and 0.82 Sharpe &mdash; and are the figures audited?</div>
+      <div class="q-body">A performance number with no as-of date can't go in front of institutions. I'd also want annualized volatility, maximum drawdown, correlation to equities, and behavior in stress years (2018, 2020, 2022) &mdash; <em>allocators will value "how we lose money" over the headline return.</em></div>
+    </div></li>
+    <li><div>
+      <div class="q-head">Does the $2.4B include the $400M Macro Fund?</div>
+      <div class="q-body">If firm AUM and flagship AUM differ, the flyer's headline number needs to be precise about which it is &mdash; overstating flagship size, even accidentally, is the kind of error that surfaces in diligence.</div>
+    </div></li>
+    <li><div>
+      <div class="q-head">Can we name the founding partners and their prior platform?</div>
+      <div class="q-body">For a firm allocators haven't heard of, named founders with recognizable pedigree are the single strongest credibility asset. "Partners from a larger platform" is unusually vague &mdash; is that a choice (non-disparagement, legal) or just missing information?</div>
+    </div></li>
+    <li><div>
+      <div class="q-head">What are the flagship's terms &mdash; fees, liquidity, and minimum?</div>
+      <div class="q-body">Management/incentive fee (and any pass-through), redemption frequency, lockups or gates, and minimum commitment. These are the first questions at the booth; even if they don't go on the flyer, IR needs the approved answers.</div>
+    </div></li>
+    <li><div>
+      <div class="q-head">How much are we raising, and where does the capacity go?</div>
+      <div class="q-body">Target raise, any capacity limit, and which of the three engines absorb new capital. A stated capacity discipline is itself a marketing point for institutional LPs.</div>
+    </div></li>
+    <li><div>
+      <div class="q-head">Who is in the current LP base, and how concentrated is it?</div>
+      <div class="q-body">Institutional vs. private wealth mix, largest-investor percentage, and whether any anchor can be referenced. Prospects will ask "who else is in?" before they ask about returns.</div>
+    </div></li>
+    <li><div>
+      <div class="q-head">Is the since-2014 track record continuous under the current structure?</div>
+      <div class="q-body">Were all three engines live at inception, or did the quant and volatility books launch later? If the strategy mix changed materially, "since inception" needs qualification.</div>
+    </div></li>
+    <li><div>
+      <div class="q-head">What is our regulatory and service-provider footprint?</div>
+      <div class="q-body">SEC registration status, auditor, administrator, prime brokers, and legal counsel. Institutional allocators screen on operational infrastructure &mdash; naming quality providers is cheap credibility we're currently leaving off the page.</div>
+    </div></li>
+    <li><div>
+      <div class="q-head">What must compliance approve before this flyer is distributed?</div>
+      <div class="q-body">Required disclosures under the SEC Marketing Rule, house rules on presenting performance, and whether "capital preservation" language is acceptable. I drafted conservative disclaimers, but this needs a formal review before it touches a conference floor.</div>
+    </div></li>
+    <li><div>
+      <div class="q-head">What do the partners consider ABC's sharpest differentiator?</div>
+      <div class="q-body">Early feedback was "compelling story, but less well-known than peers." A flyer can fix awareness, but only differentiation wins the second meeting &mdash; is it capacity discipline, the volatility expertise, risk culture, alignment of partner capital? Whatever it is, it should lead.</div>
+    </div></li>
+  </ol>
+
+  <footer>
+    <div>Prepared by Investor Relations &mdash; internal working document, not for distribution.</div>
+    <div>ABC Capital Partners, LP</div>
+  </footer>
+
+</div>
+</body>
+</html>
