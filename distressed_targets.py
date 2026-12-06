@@ -7,6 +7,8 @@ Data sourced from public SEC filings, EDGAR, PACER, press releases,
 and industry-standard databases. Estimated figures labeled "est."
 """
 
+import os
+
 import openpyxl
 from openpyxl.styles import (
     PatternFill, Font, Alignment, Border, Side, numbers
@@ -840,7 +842,7 @@ def main():
     ws4, r4 = build_sheet4(wb)
     ws5, r5 = build_sheet5(wb)
 
-    output_path = "/home/user/Regular/Distressed_Targets.xlsx"
+    output_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Distressed_Targets.xlsx")
     wb.save(output_path)
 
     print("=" * 60)

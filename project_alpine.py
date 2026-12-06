@@ -5,6 +5,8 @@ Dutch Bros Coffee franchise portfolio in the Pacific Northwest.
 Advisor: Jim O'Donnell, MD | Paulson Investment Company
 """
 
+import os
+
 import openpyxl
 from openpyxl import Workbook
 from openpyxl.styles import (
@@ -889,7 +891,7 @@ def build_outreach_tracker(wb):
 # MAIN
 # ═══════════════════════════════════════════════════════════════════════════════
 def main():
-    output_path = "/home/user/Regular/Project_Alpine_CIM.xlsx"
+    output_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Project_Alpine_CIM.xlsx")
     wb = Workbook()
 
     # Remove default sheet
