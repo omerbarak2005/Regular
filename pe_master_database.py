@@ -3,6 +3,8 @@ PE Buyers Master Database — Paulson Investment Company
 Generates PE_Master_Database.xlsx with 6 sheets covering all active deal sectors.
 """
 
+import os
+
 import openpyxl
 from openpyxl.styles import (
     PatternFill, Font, Alignment, Border, Side, GradientFill
@@ -742,7 +744,7 @@ def build_index_sheet(wb, sheet_stats):
 # ══════════════════════════════════════════════════════════════════════════════
 
 def main():
-    output_path = "/home/user/Regular/PE_Master_Database.xlsx"
+    output_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "PE_Master_Database.xlsx")
     wb = openpyxl.Workbook()
     # Remove default sheet
     del wb["Sheet"]
