@@ -1,12 +1,12 @@
-# AGENTS.md — instructions for Codex, Claude and any coding agent
+# AGENTS.md: instructions for Codex, Claude and any coding agent
 
 Read this whole file before changing anything in this repo.
 
 ## What this repo is
 Omer Barak's deal-sourcing and analysis toolkit from an M&A advisory internship
-(lower-middle-market sell-side, Paulson Investment Company), plus a personal site.
+(lower-middle-market sell-side, Paulson Investment Company, 2026), plus a personal site.
 Each Python script **generates** an Excel workbook or CSV with openpyxl. The
-`.xlsx` files in the repo are outputs; the `.py` files are the source of truth.
+`.xlsx` files in the repo are outputs. The `.py` files are the source of truth.
 
 | Script | Output | What it is |
 |---|---|---|
@@ -17,8 +17,8 @@ Each Python script **generates** an Excel workbook or CSV with openpyxl. The
 | `distressed_targets.py` | `Distressed_Targets.xlsx` | Distressed / highly levered target database |
 | `populate_pipeline.py` | `MA_Pipeline_Populated.xlsx` | Seed targets for the origination pipeline tab |
 | `silver_tsunami.py` | `Silver_Tsunami_Pipeline.xlsx` | Retiring-owner ("boomer") business sourcing from public SBA PPP data (`--ppp`, `--naics`, `--manual`) |
-| `index.html` | — | Personal website (static, self-contained) |
-| `network_dashboard.html` | — | Network / relationships dashboard (static) |
+| `index.html` | (none) | Personal website (static, self-contained) |
+| `network_dashboard.html` | (none) | Network / relationships dashboard (static) |
 
 ## Run
 ```bash
@@ -34,17 +34,17 @@ openpyxl) and check sheet names, row counts and that no cell holds a Python
 error or `None` where a value belongs. Say what you ran.
 
 ## House style for workbooks (keep it consistent)
-- Font Calibri; body 10pt, headers 11pt bold white on navy `1F3864`.
+- Font Calibri. Body 10pt, headers 11pt bold white on navy `1F3864`.
 - Status colors: green `E2EFDA` (good / confirmed / P1), amber `FFF2CC`
   (watch / probable / P2), red `FCE4D6` (risk / motivated seller), gray
   `F2F2F2` (low / domain-only / P3). Dark text accents `375623` / `7F6000`.
 - Freeze the header row, add an AutoFilter, set column widths, wrap long text.
-- Title row + subtitle with source and date on every sheet; a Legend or Index
+- Title row + subtitle with source and date on every sheet. A Legend or Index
   sheet when colors carry meaning.
 - Label estimates "est." and keep a source/notes column. Numbers as numbers
   (not strings) wherever a formula or sort might use them.
 
-## Hard rules — mistakes that have happened before
+## Hard rules - mistakes that have happened before
 1. **Never invent facts, contacts or emails.** Every person, email address,
    number and comp must come from a source. If unknown, leave a clearly marked
    placeholder like `[Advisory Firm]` and list it in your summary. Email
@@ -52,7 +52,7 @@ error or `None` where a value belongs. Say what you ran.
 2. **Deal facts live in one place.** Project Alpine numbers (units, revenue,
    EBITDA, margin, ask, advisor name) must match across `project_alpine.py`,
    `outreach.py` and `qsr_outreach.csv`. If you change one, change all, or stop
-   and ask. See "Open questions" below — they currently disagree.
+   and ask. See "Open questions" below - they currently disagree.
 3. **Do not confuse the firm with a person.** The firm is Paulson Investment
    Company. Check the advisor's name against the source before writing it into
    any email.
@@ -69,13 +69,15 @@ error or `None` where a value belongs. Say what you ran.
 
 ## Open questions (resolve with Omer before relying on these)
 - Advisor name: `outreach.py` / `qsr_outreach.csv` say "Jim Paulson at
-  [Advisory Firm]"; `project_alpine.py` says "Jim O'Donnell, MD, Paulson
+  [Advisory Firm]". `project_alpine.py` says "Jim O'Donnell, MD, Paulson
   Investment Company".
 - Unit count: 34 (`outreach.py`) vs 35 (`project_alpine.py`).
 - Adj. EBITDA: "$13M+" (`outreach.py`) vs "$13.5M" headline vs $11.9M–$12.95M
   in the model table (`project_alpine.py`).
 
 ## Writing (emails, memos, CIM text)
-Write like Omer: direct, specific, numbers up front, short paragraphs, no
-filler or hype words. Subject lines for deal outreach follow
+Write like Omer: direct, specific, numbers up front, short sentences, active
+voice, short paragraphs. No em dashes, no semicolons, no hype words (delve,
+unlock, leverage, cutting-edge, game-changer, powerful, remarkable and the
+like). Subject lines for deal outreach follow
 `[Project Name] Sector | Region | Size | Key metric | Ask`.
